@@ -1,3 +1,5 @@
+package Request;
+
 import Address.Address;
 import Address.AddressViaCep;
 import com.google.gson.Gson;
@@ -10,25 +12,22 @@ import java.net.http.HttpResponse;
 
 public class Request {
     Address myAddress;
+
     public void findAddressByZipCode(String cep) throws IOException, InterruptedException {
-        try {
-            String url = "https://viacep.com.br/ws/" + cep + "/json/";
-            HttpClient client = HttpClient.newHttpClient();
+        String url = "https://viacep.com.br/ws/" + cep + "/json/";
+        HttpClient client = HttpClient.newHttpClient();
 
-            HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(url))
-                    .build();
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(url))
+                .build();
 
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
-            String json = response.body();
-            Gson gson = new Gson();
-            AddressViaCep viaCep = gson.fromJson(json, AddressViaCep.class);
-            myAddress = new Address(viaCep);
+        String json = response.body();
 
-        } catch (RuntimeException e) {
-            throw new RuntimeException(e);
-        }
+        Gson gson = new Gson();
+        AddressViaCep viaCep = gson.fromJson(json, AddressViaCep.class);
+        myAddress = new Address(viaCep);
     }
 
     public Address getMyAddress() {
